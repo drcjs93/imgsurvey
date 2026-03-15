@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IMG Radiology Trainee Survey (v1.6)</title>
+<style>
+  :root { --bg:#0b1320; --panel:#131c2b; --text:#e6eefc; --muted:#a8b3c6; --accent:#4cc2ff; --danger:#ff6b6b; --border:#243047; }
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Noto Sans"}
+  .wrap{max-width:960px;margin:2rem auto;padding:0 1rem 4rem}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}
+  .likert{display:grid;grid-template-columns:1fr repeat(5,minmax(48px,68px));gap:.5rem;align-items:center;padding:.5rem;border-bottom:1px dashed var(--border)}
+  .likert:last-child{border-bottom:none}
+  .muted{color:var(--muted)}
+  .btns{display:flex;gap:.75rem;flex-wrap:wrap}
+  button{background:var(--accent);color:#001421;border:none;padding:.7rem 1rem;border-radius:10px;font-weight:600;cursor:pointer}
+  button.secondary{background:#233149;color:var(--text)}
+  button.danger{background:var(--danger);color:#1f0606}
+  select,textarea,input[type=text]{width:100%;background:#0f1624;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.6rem}
+  .small{font-size:.85rem}.success{color:#9cff9c}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>IMG Radiology Trainee Survey</h1>
+      <div class="muted">Version 1.6 • Generated on <span id="genDate"></span></div>
+    </header>
+
+    <section class="card">
+      <p class="muted">Anonymous survey. No identifiers collected. Stored locally in your browser; exportable to CSV.</p>
+      <div class="small" style="background:#0f1624;border:1px dashed var(--border);border-radius:10px;padding:.75rem .9rem">
+        <strong>Consent & Eligibility (updated):</strong> I am ≥18 years old and either (a) an IMG currently in U.S. radiology training, or (b) an IMG who <em>completed radiology training or the ABR Alternate Pathway within the last 7 years</em>.
+      </div>
+      <label class="small"><input type="checkbox" id="consentChk"> I consent and meet eligibility.</label>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:1.1rem;margin:.1rem 0 .5rem">Optional background</h2>
+      <label>Visa status
+        <select id="visa"><option value="">Prefer not to say</option><option>J-1</option><option>H-1B</option><option>O-1</option><option>Green card / U.S. citizen</option><option>Other / Unsure</option></select>
+      </label>
+      <label>Training level
+        <select id="level"><option value="">Prefer not to say</option><option>Resident (PGY-2)</option><option>Resident (PGY-3)</option><option>Resident (PGY-4)</option><option>Resident (PGY-5)</option><option>Fellow</option><option>ABR Alternate Pathway</option><option>Recent graduate (≤7 years)</option></select>
+      </label>
+      <label>Country of Radiology Residency <input type="text" id="country" placeholder="e.g., India, United Kingdom, Egypt"></label>
+    </section>
+
+    <form id="surveyForm" class="card">
+      <h2 style="font-size:1.1rem;margin:.1rem 0 .5rem">Survey questions</h2>
+      <fieldset><legend>Scale: 1 = Strongly Disagree … 5 = Strongly Agree</legend>
+
+        <div class="likert" role="group" aria-label="Q1">
+          <div class="qtext"><label><strong>1.</strong> The hiring process appeared unbiased for IMG applicants compared to US graduates.</label></div>
+          <div style="text-align:center"><input required type="radio" name="q1" value="1"></div>
+          <div style="text-align:center"><input required type="radio" name="q1" value="2"></div>
+          <div style="text-align:center"><input required type="radio" name="q1" value="3"></div>
+          <div style="text-align:center"><input required type="radio" name="q1" value="4"></div>
+          <div style="text-align:center"><input required type="radio" name="q1" value="5"></div>
+        </div>
+    
+        <div class="likert" role="group" aria-label="Q2">
+          <div class="qtext"><label><strong>2.</strong> Logistical tasks (housing, SSN, banking, transportation etc) significantly affected my early performance.</label></div>
+          <div style="text-align:center"><input required type="radio" name="q2" value="1"></div>
+          <div style="text-align:center"><input required type="radio" name="q2" value="2"></div>
+          <div style="text-align:center"><input required type="radio" name="q2" value="3"></div>
+          <div style="text-align:center"><input required type="radio" name="q2" value="4"></div>
+          <div style="text-align:center"><input required type="radio" name="q2" value="5"></div>
+        </div>
+    
+        <div class="likert" role="group" aria-label="Q3">
+          <div class="qtext"><label><strong>3.</strong> The Department took into account IMG above transition challenges while writing performance review during the first few months.</label></div>
+          <div style="text-align:center"><input required type="radio" name="q3" value="1"></div>
+          <div style="text-align:center"><input required type="radio" name="q3" value="2"></div>
+          <div style="text-align:center"><input required type="radio" name="q3" value="3"></div>
+          <div style="text-align:center"><input required type="radio" name="q3" value="4"></div>
+          <div style="text-align:center"><input required type="radio" name="q3" value="5"></div>
+        </div>
+    
+        <div class="likert" role="group" aria-label="Q4">
+          <div class="qtext"><label><strong>4.</strong> Orientation/onboarding provided sufficient training tailored to IMG needs, like to use EMR/PACS/dictation during early training.</label></div>
+          <div style="text-align:center"><input required type="radio" name="q4" value="1"></div>
+          <div style="text-align:center"><input required type="radio" name="q4" value="2"></div>
+          <div style="text-align:center"><input required type="radio" name="q4" value="3"></div>
+          <div style="text-align:center"><input required type="radio" name="q4" value="4"></div>
+          <div style="text-align:center"><input required type="radio" name="q4" value="5"></div>
+        </div>
+    
+        <div class="likert" role="group" aria-label="Q5">
+          <div class="qtext"><label><strong>5.</strong> Unbiased parameters were applied consistently across trainees for the evaluation.</label></div>
+          <div style="text-align:center"><input required type="radio" name="q5" value="1"></div>
+          <div style="text-align:center"><input required type="radio" name="q5" value="2"></div>
+          <div style="text-align:center"><input required type="radio" name="q5" value="3"></div>
+          <div style="text-align:center"><input required type="radio" name="q5" value="4"></div>
+          <div style="text-align:center"><input required type="radio" name="q5" value="5"></div>
+        </div>
+    
+        <div class="likert" role="group" aria-label="Q6">
+          <div class="qtext"><label><strong>6.</strong> Different treatment vs AMG in terms of faculty response to specific situations.</label></div>
+          <div style="text-align:center"><input required type="radio" name="q6" value="1"></div>
+          <div style="text-align:center"><input required type="radio" name="q6" value="2"></div>
+          <div style="text-align:center"><input required type="radio" name="q6" value="3"></div>
+          <div style="text-align:center"><input required type="radio" name="q6" value="4"></div>
+          <div style="text-align:center"><input required type="radio" name="q6" value="5"></div>
+        </div>
+    
+        <div class="likert" role="group" aria-label="Q7">
+          <div class="qtext"><label><strong>7.</strong> I felt safe to report any concerns to the leadership/GME for a biased/different treatment vs AMG despite visa dependence etc.</label></div>
+          <div style="text-align:center"><input required type="radio" name="q7" value="1"></div>
+          <div style="text-align:center"><input required type="radio" name="q7" value="2"></div>
+          <div style="text-align:center"><input required type="radio" name="q7" value="3"></div>
+          <div style="text-align:center"><input required type="radio" name="q7" value="4"></div>
+          <div style="text-align:center"><input required type="radio" name="q7" value="5"></div>
+        </div>
+    
+        <div class="likert" role="group" aria-label="Q8">
+          <div class="qtext"><label><strong>8.</strong> High‑stakes decisions (remediation, probation, dismissal) appeared to involve neutral oversight.</label></div>
+          <div style="text-align:center"><input required type="radio" name="q8" value="1"></div>
+          <div style="text-align:center"><input required type="radio" name="q8" value="2"></div>
+          <div style="text-align:center"><input required type="radio" name="q8" value="3"></div>
+          <div style="text-align:center"><input required type="radio" name="q8" value="4"></div>
+          <div style="text-align:center"><input required type="radio" name="q8" value="5"></div>
+        </div>
+    
+        <div class="likert" role="group" aria-label="Q9">
+          <div class="qtext"><label><strong>9.</strong> Program directors have disproportionate influence over trainee outcomes without sufficient checks and balances.</label></div>
+          <div style="text-align:center"><input required type="radio" name="q9" value="1"></div>
+          <div style="text-align:center"><input required type="radio" name="q9" value="2"></div>
+          <div style="text-align:center"><input required type="radio" name="q9" value="3"></div>
+          <div style="text-align:center"><input required type="radio" name="q9" value="4"></div>
+          <div style="text-align:center"><input required type="radio" name="q9" value="5"></div>
+        </div>
+    
+        <div class="likert" role="group" aria-label="Q10">
+          <div class="qtext"><label><strong>10.</strong> Structured mentorship and sponsorship opportunities would benefit IMG trainees.</label></div>
+          <div style="text-align:center"><input required type="radio" name="q10" value="1"></div>
+          <div style="text-align:center"><input required type="radio" name="q10" value="2"></div>
+          <div style="text-align:center"><input required type="radio" name="q10" value="3"></div>
+          <div style="text-align:center"><input required type="radio" name="q10" value="4"></div>
+          <div style="text-align:center"><input required type="radio" name="q10" value="5"></div>
+        </div>
+    
+      </fieldset>
+      <label for="freeText"><strong>Optional comments</strong></label>
+      <textarea id="freeText" placeholder="Share context/suggestions (no names or identifiers)"></textarea>
+      <div class="btns"><button type="submit" id="submitBtn">Submit response</button>
+      <button type="button" class="secondary" id="resetBtn">Reset form</button></div>
+      <p id="submitMsg" class="small"></p>
+    </form>
+
+    <section class="card">
+      <h2 style="font-size:1.1rem;margin:.1rem 0 .5rem">Admin tools</h2>
+      <p class="small muted">Stored under <code>imgSurveyResponses_v1_6</code> in this browser.</p>
+      <div class="btns"><button type="button" id="exportBtn">Export CSV</button>
+      <button type="button" class="danger" id="wipeBtn">Clear stored responses</button></div>
+      <p id="adminMsg" class="small"></p>
+    </section>
+  </div>
+
+<script>
+(function(){
+  document.getElementById('genDate').textContent = new Date().toLocaleDateString();
+  const form = document.getElementById('surveyForm');
+  const submitMsg = document.getElementById('submitMsg');
+  const adminMsg = document.getElementById('adminMsg');
+  const resetBtn = document.getElementById('resetBtn');
+  const consentChk = document.getElementById('consentChk');
+  const STORAGE_KEY='imgSurveyResponses_v1_6';
+  function cat(s){if(s>=40)return'Strong institutional support';if(s>=30)return'Moderate support';if(s>=20)return'Significant challenges';return'Concerning environment'}
+  const get=()=>{try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch(e){return[]}};
+  const set=(arr)=>localStorage.setItem(STORAGE_KEY,JSON.stringify(arr));
+  resetBtn.addEventListener('click',()=>{form.reset();submitMsg.textContent=''});
+  form.addEventListener('submit',e=>{e.preventDefault();submitMsg.textContent='';if(!consentChk.checked){submitMsg.textContent='Please provide consent before submitting.';return}
+    let total=0,answers={};
+    for(let i=1;i<=10;i++){const sel=form.querySelector(`input[name=q${i}]:checked`);if(!sel){submitMsg.textContent='Please answer all questions (1–10).';return}const v=parseInt(sel.value,10);answers[`q${i}`]=v;total+=v}
+    const entry={ts_iso:new Date().toISOString(),visa:document.getElementById('visa').value||null,training_level:document.getElementById('level').value||null,country_residency:(document.getElementById('country').value||'').trim()||null,...answers,total_score:total,rubric_category:cat(total),comment:(document.getElementById('freeText').value||'').trim()||null};
+    const all=get();all.push(entry);set(all);form.reset();submitMsg.innerHTML='<span class="success">Thank you — your anonymous response has been recorded locally in this browser.</span>'});
+  document.getElementById('exportBtn').addEventListener('click',()=>{const data=get();if(!data.length){adminMsg.textContent='No stored responses to export.';return}
+    const headers=['ts_iso','visa','training_level','country_residency','q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','total_score','rubric_category','comment'];
+    const esc=v=>{if(v==null)return'';const s=String(v).replace(/\"/g,'""');return s.search(/[",\n]/)>=0?`"${s}"`:s};
+    const rows=[headers.join(',')].concat(get().map(o=>headers.map(h=>esc(o[h])).join(',')));
+    const blob=new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='img_trainee_survey_responses_v1_6.csv';document.body.appendChild(a);a.click();URL.revokeObjectURL(url);a.remove();adminMsg.textContent=`Exported ${get().length} responses to CSV.`});
+  document.getElementById('wipeBtn').addEventListener('click',()=>{if(confirm('Delete all locally stored responses in this browser?')){localStorage.removeItem(STORAGE_KEY);adminMsg.textContent='All stored responses cleared from this browser.'}})
+})();
+</script>
+</body>
+</html>
